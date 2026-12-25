@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kahlon Agriculture Farm Sohangarh</title>
+  <style>
+    :root {
+      --green: #163B1D;
+      --gold: #C9A227;
+      --bg: #f4f7f4;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: #1f2937; padding-bottom: 40px; }
+
+    /* Popup Modal */
+    #entryModal {
+      position: fixed; inset: 0; background: rgba(22, 59, 29, 0.94);
+      display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .modal-box {
+      background: var(--white); padding: 24px; border-radius: 16px; width: 100%; max-width: 380px;
+      text-align: center; border: 3px solid var(--gold);
+    }
+    .modal-box h2 { color: var(--green); margin-bottom: 8px; font-size: 20px; }
+    .modal-box p { font-size: 14px; color: #4b5563; margin-bottom: 16px; }
+    .modal-box input {
+      width: 100%; padding: 12px; margin-bottom: 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 8px; font-size: 15px;
+    }
+    .btn {
+      width: 100%; background: var(--green); color: var(--white); border: none;
+      padding: 13px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: var(--green); margin-top: 8px; }
+
+    /* Header */
+    header {
+      background: var(--green); color: var(--white); text-align: center; padding: 28px 16px;
+      border-bottom: 5px solid var(--gold);
+    }
+    header svg { width: 92px; height: 92px; margin-bottom: 10px; }
+    header h1 { font-size: 22px; letter-spacing: 0.5px; }
+    header p { color: var(--gold); font-weight: 600; margin-top: 4px; font-size: 14px; }
+    .owner { margin-top: 10px; font-size: 14px; opacity: 0.95; }
+
+    /* Container */
+    .container { max-width: 680px; margin: 20px auto; padding: 0 14px; }
+    .card {
+      background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .card h3 { color: var(--green); font-size: 17px; margin-bottom: 4px; }
+    .card .unit { font-size: 13px; color: #4b5563; }
+    .price { font-size: 18px; font-weight: 800; color: var(--green); text-align: right; white-space: nowrap; }
+
+    .section-title { color: var(--green); font-size: 18px; margin: 18px 0 10px; font-weight: 700; }
+
+    /* Booking Box */
+    .calc-box {
+      background: var(--white); padding: 18px; border-radius: 12px; margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1.5px solid var(--green);
+    }
+    .calc-box select, .calc-box input {
+      width: 100%; padding: 11px; margin: 8px 0 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 15px;
+    }
+    .total { font-size: 18px; font-weight: 800; color: var(--green); margin: 10px 0; text-align: center; }
+
+    .wa-float {
+      display: block; text-align: center; background: #16a34a; color: #fff; text-decoration: none;
+      padding: 14px; border-radius: 10px; font-weight: 700; font-size: 16px; margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Customer Entry Popup -->
+  <div id="entryModal">
+    <div class="modal-box">
+      <h2>ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! 🙏</h2>
+      <p><strong>Kahlon Agriculture Farm Sohangarh</strong> ਦੇ ਰੇਟ ਤੇ ਸਰਵਿਸ ਲਿਸਟ ਦੇਖਣ ਲਈ ਆਪਣਾ ਨਾਮ ਤੇ ਨੰਬਰ ਭਰੋ:</p>
+      <input type="text" id="custName" placeholder="ਤੁਹਾਡਾ ਨਾਮ" required />
+      <input type="tel" id="custPhone" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ (10 ਅੰਕ)" required />
+      <button class="btn" onclick="enterSite()">ਰੇਟ ਲਿਸਟ ਦੇਖੋ</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" fill="#163B1D" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="#C9A227" stroke-width="4"/>
+      <path d="M 58,112 A 42,42 0 0,1 142,112 Z" fill="#C9A227"/>
+      <path d="M 45,122 Q 100,104 155,122" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+      <path d="M 52,138 Q 100,122 148,138" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+      <text x="100" y="168" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">KAF</text>
+    </svg>
+    <h1>Kahlon Agriculture Farm</h1>
+    <p>SOHANGARH (Muktsar, Punjab)</p>
+    <div class="owner">ਸਰਵਿਸ ਓਨਰ: <strong>ਜਸਪ੍ਰੀਤ ਸਿੰਘ</strong> | 📞 <strong>9781579396</strong></div>
+  </header>
+
+  <div class="container">
+    <div class="section-title">🌾 ਸਾਡੀਆਂ ਮੁੱਖ ਸਰਵਿਸਿਜ਼ ਅਤੇ ਰੇਟ</div>
+    <div id="servicesList"></div>
+
+    <!-- Calculator & WhatsApp Booking -->
+    <div class="calc-box">
+      <h3 style="color:var(--green); margin-bottom:6px;">🧮 ਅੰਦਾਜ਼ਨ ਖਰਚਾ ਤੇ ਬੁਕਿੰਗ</h3>
+      <label>ਮਸ਼ੀਨ ਚੁਣੋ:</label>
+      <select id="serviceSelect" onchange="calculate()"></select>
+      <label>ਕਿੰਨੇ ਘੰਟੇ / ਕਿੱਲੇ:</label>
+      <input type="number" id="qty" value="1" min="1" oninput="calculate()" />
+      <div class="total" id="totalBox">ਕੁੱਲ ਅੰਦਾਜ਼ਾ: ₹7,000</div>
+      <button class="btn btn-gold" onclick="sendWhatsApp()">WhatsApp 'ਤੇ ਬੁੱਕ ਕਰੋ</button>
+    </div>
+
+    <a class="wa-float" href="tel:9781579396">📞 ਸਿੱਧੀ ਕਾਲ ਕਰੋ: 9781579396</a>
+  </div>
+
+  <script>
+    const OWNER_PHONE = "919781579396";
+
+    // 👇 ਜਦੋਂ ਤੁਸੀਂ Google Sheet ਨੂੰ Publish to web (CSV) ਕਰ ਲਓ, ਤਾਂ ਉਸ ਦਾ ਲਿੰਕ ਇੱਥੇ "" ਦੇ ਅੰਦਰ ਪਾ ਦਿਓ
+    const GOOGLE_SHEET_CSV_URL = "";
+
+    // ਡਿਫਾਲਟ ਰੇਟ (ਜੇ ਇੰਟਰਨੈੱਟ ਬੰਦ ਹੋਵੇ ਜਾਂ Sheet ਲਿੰਕ ਨਾ ਪਾਇਆ ਹੋਵੇ ਤਾਂ ਇਹ ਦਿਖਾਈ ਦੇਣਗੇ)
+    let SERVICES = [
+      { name: "ਟਰੈਕ ਹਾਰਵੈਸਟਰ (ਘੰਟੇ)", unit: "ਪ੍ਰਤੀ ਘੰਟਾ", rate: 7000 },
+      { name: "ਟਰੈਕ ਹਾਰਵੈਸਟਰ (ਕਿੱਲੇ)", unit: "ਪ੍ਰਤੀ ਕਿੱਲਾ", rate: 6000 },
+      { name: "ਕੇਸ (KS) ਹਾਰਵੈਸਟਰ", unit: "ਪ੍ਰਤੀ ਕਿੱਲਾ", rate: 0 },
+      { name: "ਲੇਜ਼ਰ ਲੇਵਲਰ", unit: "ਪ੍ਰਤੀ ਘੰਟਾ", rate: 0 },
+      { name: "ਸੁਪਰ ਸੀਡਰ", unit: "ਪ੍ਰਤੀ ਕਿੱਲਾ", rate:
